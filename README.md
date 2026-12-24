@@ -2,7 +2,11 @@
 
 A small iOS app with its core in Rust, set up so you can debug the Rust code in Xcode like Swift: click a breakpoint in a `.rs` file, run on the simulator or an iPhone, and inspect values with `po`.
 
-![Xcode stopped at a breakpoint in lib.rs, with the call stack from Rust to Swift, the Rust variables, and the output of "po words" and "register read"](docs/images/xcode.png)
+<p align="center">
+  <a href="docs/images/xcode.webp"><img src="docs/images/xcode.webp" width="900" alt="Xcode stopped at a breakpoint in lib.rs, showing the call stack from Rust to Swift, the Rust variables, and the output of po words and register read"></a>
+  <br>
+  <em>Stopped on a Rust line in Xcode, with <code>po</code> and <code>register read</code> in the console</em>
+</p>
 
 The app counts words. You type a text, Swift passes it to Rust through [UniFFI](https://mozilla.github.io/uniffi-rs/), and Rust returns the result. One button calls a normal Rust method, the other an async one.
 
