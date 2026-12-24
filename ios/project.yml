@@ -1,0 +1,50 @@
+name: RustXcodeDebug
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  # Colors .rs files with xcode/Rust.xclangspec, like picking a language in Editor > Syntax Coloring.
+  postGenCommand: sed -i '' -E '/\.rs \*\/ = /s/ };$/ xcLanguageSpecificationIdentifier = xcode.lang.tightbeam; };/' RustXcodeDebug.xcodeproj/project.pbxproj
+targets:
+  RustXcodeDebug:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - path: Generated/textstats.swift
+        optional: true # written by the build phase below
+      - path: ../core/src # shown in Xcode for reading and breakpoints; cargo compiles it
+        name: core
+        buildPhase: none
+    preBuildScripts:
+      - name: Build Rust core
+        script: '"$SRCROOT/build-rust.sh"'
+        basedOnDependencyAnalysis: false
+        # Declared so Xcode recompiles and relinks when only Rust changed.
+        outputFiles:
+          - $(SRCROOT)/Generated/textstats.swift
+          - $(SRCROOT)/Generated/include/textstatsFFI.h
+          - $(SRCROOT)/Generated/include/module.modulemap
+          - $(BUILT_PRODUCTS_DIR)/libtextstats.a
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    settings:
+      base:
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        ARCHS: arm64
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SWIFT_INCLUDE_PATHS: $(SRCROOT)/Generated/include
+        OTHER_LDFLAGS: -ltextstats
+schemes:
+  RustXcodeDebug:
+    build:
+      targets:
+        RustXcodeDebug: all
+    run:
+      config: Debug
+      customLLDBInit: $(SRCROOT)/Generated/lldbinit

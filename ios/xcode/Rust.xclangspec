@@ -1,0 +1,190 @@
+// Rust syntax colors for Xcode. Install: see README.md.
+// Xcode cannot learn a new language without changes inside Xcode.app, but a spec in
+// ~/Library/Developer/Xcode/Specifications replaces the built-in one with the same identifier.
+// This one takes over Tightbeam, an Apple-internal language that Xcode hides from its menus.
+(
+    {
+        Identifier = "xcode.lang.tightbeam";
+        Description = "Rust Coloring";
+        BasedOn = "xcode.lang.simpleColoring";
+        Name = "Rust";
+        Syntax = {
+            IncludeRules = (
+                "rust.lang.comment.doc", "rust.lang.comment", "rust.lang.comment.block",
+                "rust.lang.string.raw2", "rust.lang.string.raw1", "rust.lang.string.raw", "rust.lang.string",
+                "rust.lang.character", "rust.lang.lifetime", "rust.lang.attribute", "rust.lang.number",
+                "rust.lang.keyword", "rust.lang.type.primitive", "rust.lang.macro", "rust.lang.constant",
+                "rust.lang.type", "rust.lang.function", "rust.lang.identifier", "rust.lang.block",
+            );
+            Type = "xcode.syntax.plain";
+        };
+    },
+    {
+        Identifier = "rust.lang.block";
+        Syntax = {
+            Start = "{";
+            End = "}";
+            Foldable = YES;
+            Recursive = YES;
+            IncludeRules = (
+                "rust.lang.comment.doc", "rust.lang.comment", "rust.lang.comment.block",
+                "rust.lang.string.raw2", "rust.lang.string.raw1", "rust.lang.string.raw", "rust.lang.string",
+                "rust.lang.character", "rust.lang.lifetime", "rust.lang.attribute", "rust.lang.number",
+                "rust.lang.keyword", "rust.lang.type.primitive", "rust.lang.macro", "rust.lang.constant",
+                "rust.lang.type", "rust.lang.function", "rust.lang.identifier",
+            );
+        };
+    },
+    {
+        Identifier = "rust.lang.comment.doc";
+        Syntax = {
+            StartChars = "/";
+            Match = ( "^//[/!].*$" );
+            Type = "xcode.syntax.comment.doc";
+        };
+    },
+    {
+        Identifier = "rust.lang.comment";
+        Syntax = {
+            Start = "//";
+            Until = "\n";
+            IncludeRules = ( "xcode.lang.url", "xcode.lang.url.mail", "xcode.lang.comment.mark" );
+            Type = "xcode.syntax.comment";
+        };
+    },
+    {
+        Identifier = "rust.lang.comment.block";
+        Syntax = {
+            Start = "/*";
+            End = "*/";
+            Foldable = YES;
+            Recursive = YES;
+            Type = "xcode.syntax.comment";
+        };
+    },
+    {
+        Identifier = "rust.lang.string";
+        Syntax = {
+            Start = "\"";
+            EscapeChar = "\\";
+            End = "\"";
+            Type = "xcode.syntax.string";
+        };
+    },
+    {
+        Identifier = "rust.lang.string.raw";
+        Syntax = {
+            Start = "r\"";
+            End = "\"";
+            Type = "xcode.syntax.string";
+        };
+    },
+    {
+        Identifier = "rust.lang.string.raw1";
+        Syntax = {
+            Start = "r#\"";
+            End = "\"#";
+            Type = "xcode.syntax.string";
+        };
+    },
+    {
+        Identifier = "rust.lang.string.raw2";
+        Syntax = {
+            Start = "r##\"";
+            End = "\"##";
+            Type = "xcode.syntax.string";
+        };
+    },
+    {
+        Identifier = "rust.lang.character";
+        Syntax = {
+            StartChars = "'";
+            Match = ( "^'(\\\\(x[0-9a-fA-F]{2}|u\\{[0-9a-fA-F_]+\\}|.)|[^\\\\'\n])'" );
+            Type = "xcode.syntax.character";
+        };
+    },
+    {
+        Identifier = "rust.lang.lifetime";
+        Syntax = {
+            StartChars = "'";
+            Match = ( "^'[A-Za-z_][A-Za-z0-9_]*" );
+            Type = "xcode.syntax.attribute";
+        };
+    },
+    {
+        // shortcut: an attribute ends at its first "]", so nested brackets lose their color.
+        Identifier = "rust.lang.attribute";
+        Syntax = {
+            StartChars = "#";
+            Match = ( "^#!?\\[[^\\]]*\\]" );
+            Type = "xcode.syntax.preprocessor";
+        };
+    },
+    {
+        Identifier = "rust.lang.number";
+        Syntax = {
+            StartChars = "0123456789";
+            Match = (
+                "^0[xob][0-9a-fA-F_]+([iu](8|16|32|64|128|size))?",
+                "^[0-9][0-9_]*(\\.[0-9][0-9_]*)?([eE][+-]?[0-9_]+)?([iu](8|16|32|64|128|size)|f32|f64)?",
+            );
+            Type = "xcode.syntax.number";
+        };
+    },
+    {
+        Identifier = "rust.lang.keyword";
+        Syntax = {
+            StartChars = "abcdefilmprstuwyS";
+            Match = ( "^(as|async|await|break|const|continue|crate|dyn|else|enum|extern|false|fn|for|if|impl|in|let|loop|match|mod|move|mut|pub|ref|return|self|Self|static|struct|super|trait|true|type|unsafe|use|where|while|yield)\\b" );
+            Type = "xcode.syntax.keyword";
+        };
+    },
+    {
+        Identifier = "rust.lang.type.primitive";
+        Syntax = {
+            StartChars = "bcfisu";
+            Match = ( "^([iu](8|16|32|64|128|size)|f32|f64|bool|char|str)\\b" );
+            Type = "xcode.syntax.identifier.type.system";
+        };
+    },
+    {
+        Identifier = "rust.lang.macro";
+        Syntax = {
+            StartChars = "abcdefghijklmnopqrstuvwxyz_";
+            Match = ( "^[a-z_][A-Za-z0-9_]*!(?!=)" );
+            Type = "xcode.syntax.identifier.macro";
+        };
+    },
+    {
+        Identifier = "rust.lang.constant";
+        Syntax = {
+            StartChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            Match = ( "^[A-Z][A-Z0-9_]+\\b" );
+            Type = "xcode.syntax.identifier.constant";
+        };
+    },
+    {
+        Identifier = "rust.lang.type";
+        Syntax = {
+            StartChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            Match = ( "^[A-Z][A-Za-z0-9_]*" );
+            Type = "xcode.syntax.identifier.type";
+        };
+    },
+    {
+        Identifier = "rust.lang.function";
+        Syntax = {
+            StartChars = "abcdefghijklmnopqrstuvwxyz_";
+            Match = ( "^[a-z_][A-Za-z0-9_]*(?=\\()" );
+            Type = "xcode.syntax.identifier.function";
+        };
+    },
+    {
+        Identifier = "rust.lang.identifier";
+        Syntax = {
+            StartChars = "abcdefghijklmnopqrstuvwxyz_";
+            Match = ( "^[a-z_][A-Za-z0-9_]*" );
+            Type = "xcode.syntax.plain";
+        };
+    },
+)

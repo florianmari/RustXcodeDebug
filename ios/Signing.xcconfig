@@ -1,0 +1,4 @@
+// To run on your own iPhone, create Local.xcconfig next to this file with your values. Git ignores it.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.rustxcodedebug
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"
