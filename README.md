@@ -45,9 +45,43 @@ After:
 
 LLDB cannot run Rust code, so expressions such as `po words.len()` do not work. See [all the limits](docs/debugging.md#limits).
 
-## Add it to your project
+## Install
 
 You need a Mac with Xcode and [Rust](https://rustup.rs), and an Xcode project that links a Rust static library. The library must be a debug build (`cargo build` without `--release`), made on the same Mac. [UniFFI](https://mozilla.github.io/uniffi-rs/) is optional; plain C functions work too.
+
+Run [`install.sh`](install.sh):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/florianmari/RustXcodeDebug/main/install.sh | sh
+```
+
+This installs `rust_lldb.py` and `lldbinit` in `~/Library/Developer/Xcode/RustXcodeDebug`, wires it into `~/.lldbinit` (or `~/.lldbinit-Xcode` if you already have one), and copies `Rust.xclangspec` into `~/Library/Developer/Xcode/Specifications`.
+
+To also mark `.rs` files in an existing Xcode project for syntax coloring (close the project and commit it first):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/florianmari/RustXcodeDebug/main/install.sh | sh -s -- --project YourApp.xcodeproj
+```
+
+Then in Xcode:
+
+1. Add your `.rs` files to the project as groups, without adding them to a target.
+2. Restart Xcode so it loads the Rust colors.
+3. Click a line number in a `.rs` file and run. If the click does nothing, see [Problems and fixes](docs/debugging.md#problems-and-fixes).
+
+### Installer options
+
+If you cloned the repo, run `sh install.sh` with the same flags.
+
+| Option | What it does |
+|---|---|
+| `--project PATH` | Mark `.rs` files in `PATH` (`.xcodeproj` or `project.pbxproj`) for Rust colors. Run again after adding `.rs` files. |
+| `--no-lldbinit` | Do not edit `~/.lldbinit`; set **LLDB Init File** in your scheme to `~/Library/Developer/Xcode/RustXcodeDebug/lldbinit` instead. |
+| `--no-colors` | Skip installing `Rust.xclangspec`. |
+| `--uninstall` | Remove the installed files and the `~/.lldbinit` entry (and unmark any `--project` passed). |
+
+<details>
+<summary>Manual setup (without the installer)</summary>
 
 ### 1. Readable values
 
@@ -85,6 +119,8 @@ sed -i '' -E '/\.rs \*\/ = /{/xcLanguageSpecificationIdentifier/!s/ };$/ xcLangu
 
 Restart Xcode. Run the `sed` command again when you add `.rs` files. [Inside Xcode](docs/xcode-colors.md) explains why it says `tightbeam`.
 
+</details>
+
 ## Try it with the example app
 
 The repo includes a small iOS app that counts words in Rust, with everything above already set up. It needs an Apple silicon Mac and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
@@ -100,7 +136,7 @@ open RustXcodeDebug.xcodeproj
 2. Pick a simulator, press Run, and tap **Analyze** in the app.
 3. Xcode stops in Rust. In the console, type `po words`.
 
-For the colors, do the copy from step 3 above and restart Xcode; the project is already marked.
+For the colors, run `sh install.sh` (or copy `ios/xcode/Rust.xclangspec` to `~/Library/Developer/Xcode/Specifications/`) and restart Xcode; the project is already marked.
 
 To run on your iPhone, create `ios/Local.xcconfig` with your own values. Git ignores this file:
 
@@ -120,6 +156,7 @@ DEVELOPMENT_TEAM = YOURTEAMID
 
 | Path | What it is |
 |---|---|
+| `install.sh` | Installer for macOS and Xcode |
 | `ios/xcode/` | **The solution**: the debugger script, its test and the Rust colors |
 | `core/` | Example: the Rust library |
 | `ios/App/` | Example: the SwiftUI app |
