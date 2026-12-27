@@ -1,0 +1,3 @@
+# Tooling, left out of GitHub's language stats so the repo shows as Rust.
+*.py linguist-detectable=false
+*.sh linguist-detectable=false
