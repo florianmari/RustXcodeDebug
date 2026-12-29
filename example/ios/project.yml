@@ -2,7 +2,7 @@ name: RustXcodeDebug
 options:
   deploymentTarget:
     iOS: "26.0"
-  # Colors .rs files with xcode/Rust.xclangspec, like picking a language in Editor > Syntax Coloring.
+  # Colors .rs files with ../../xcode/Rust.xclangspec, like picking a language in Editor > Syntax Coloring.
   postGenCommand: sed -i '' -E '/\.rs \*\/ = /s/ };$/ xcLanguageSpecificationIdentifier = xcode.lang.tightbeam; };/' RustXcodeDebug.xcodeproj/project.pbxproj
 targets:
   RustXcodeDebug:

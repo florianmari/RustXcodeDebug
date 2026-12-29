@@ -24,11 +24,11 @@ All the Python runs on the Mac, inside the debugger. Nothing is added to the app
 
 ## Loading the scripts
 
-The Xcode scheme names `ios/Generated/lldbinit` as its LLDB init file. The build script writes it with two lines:
+The Xcode scheme names `example/ios/Generated/lldbinit` as its LLDB init file. The build script writes it with two lines:
 
 ```
 command script import "<rust toolchain>/lib/rustlib/etc/lldb_lookup.py"
-command script import "<project>/ios/xcode/rust_lldb.py"
+command script import "<project>/xcode/rust_lldb.py"
 ```
 
 `command script import` loads a Python file and calls its `__lldb_init_module(debugger, dict)`. That function is where each script registers itself.
@@ -205,7 +205,7 @@ C and Objective-C structs are not covered; `v` can still show them in Rust's com
 The debugger reads `rust_lldb.py` from the project, so there is nothing to build. At a breakpoint, load your changes with:
 
 ```
-command script import /path/to/ios/xcode/rust_lldb.py
+command script import /path/to/xcode/rust_lldb.py
 ```
 
 LLDB prints two errors, about the `po` alias and the existing `po` command. They are harmless: the command keeps its name and uses the new code. LLDB can keep a value it has already formatted, so continue to the next stop if a result looks old.
@@ -223,7 +223,7 @@ Useful commands for exploring:
 Then run the test:
 
 ```sh
-sh ios/xcode/test_po.sh
+sh xcode/test_po.sh
 ```
 
 It builds a small Rust program, stops in LLDB and compares `po` with the expected text, including the enums above. It then builds a Swift program and checks that LLDB's output is identical with and without the scripts. Run it after updating Rust or Xcode: `rust_lldb.py` relies on internal names in Rust's formatters, and either update can change them.

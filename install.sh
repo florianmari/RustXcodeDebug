@@ -10,7 +10,7 @@
 #   sh install.sh [options]
 set -eu
 
-REPO_RAW_BASE="https://raw.githubusercontent.com/florianmari/RustXcodeDebug/${RUST_XCODE_DEBUG_REF:-main}/ios/xcode"
+REPO_RAW_BASE="https://raw.githubusercontent.com/florianmari/RustXcodeDebug/${RUST_XCODE_DEBUG_REF:-main}/xcode"
 INSTALL_DIR="$HOME/Library/Developer/Xcode/RustXcodeDebug"
 SPECS_DIR="$HOME/Library/Developer/Xcode/Specifications"
 MARKER_START="# >>> RustXcodeDebug >>>"
@@ -90,14 +90,14 @@ detect_local_xcode_dir() {
     case "$0" in
         */*)
             dir=$(cd "$(dirname "$0")" 2>/dev/null && pwd) || dir=""
-            if [ -n "$dir" ] && [ -f "$dir/ios/xcode/rust_lldb.py" ] && [ -f "$dir/ios/xcode/Rust.xclangspec" ]; then
-                printf '%s\n' "$dir/ios/xcode"
+            if [ -n "$dir" ] && [ -f "$dir/xcode/rust_lldb.py" ] && [ -f "$dir/xcode/Rust.xclangspec" ]; then
+                printf '%s\n' "$dir/xcode"
                 return
             fi
             ;;
         *)
-            if [ -f "./ios/xcode/rust_lldb.py" ] && [ -f "./ios/xcode/Rust.xclangspec" ]; then
-                printf '%s\n' "$PWD/ios/xcode"
+            if [ -f "./xcode/rust_lldb.py" ] && [ -f "./xcode/Rust.xclangspec" ]; then
+                printf '%s\n' "$PWD/xcode"
                 return
             fi
             ;;

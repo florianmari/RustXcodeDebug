@@ -1,6 +1,6 @@
 """Makes `po` print Rust values the way Rust's {:#?} does, and fixes two bugs in Rust's formatters.
 
-Loaded by ios/Generated/lldbinit, after Rust's own formatters.
+Loaded by lldbinit, after Rust's own formatters.
 
 LLDB cannot run Rust code, so `po` takes variables and paths (`words[0]`, `self.min_word_length`),
 not method calls. Outside Rust frames it is LLDB's own `po`.

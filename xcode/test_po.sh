@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks `po` on a Rust program, and that Swift values look the same with and without our scripts.
-# Run: sh ios/xcode/test_po.sh
+# Run: sh xcode/test_po.sh
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 tmp=$(mktemp -d)

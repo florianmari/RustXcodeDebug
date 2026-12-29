@@ -5,10 +5,10 @@ From a Rust source file to a breakpoint in Xcode. Two parts have their own page:
 ## The build
 
 ```
-core/src/lib.rs
+example/core/src/lib.rs
    │  cargo build --lib --target aarch64-apple-ios[-sim]
    ▼
-libtextstats.a ──► uniffi-bindgen-swift ──► ios/Generated/
+libtextstats.a ──► uniffi-bindgen-swift ──► example/ios/Generated/
    │                                          textstats.swift       Swift API
    │                                          textstatsFFI.h        C functions
    │                                          module.modulemap      makes the C header importable
@@ -16,7 +16,7 @@ libtextstats.a ──► uniffi-bindgen-swift ──► ios/Generated/
 Xcode: compile Swift, link with -ltextstats ◄─────┘
 ```
 
-`ios/build-rust.sh` runs before Xcode compiles Swift, on every build. Some of its choices are not obvious:
+`example/ios/build-rust.sh` runs before Xcode compiles Swift, on every build. Some of its choices are not obvious:
 
 - **`unset SDKROOT`**. Xcode sets it to the iOS SDK. Procedural macros and build scripts run on the Mac, so they would be built against the wrong SDK.
 - **Bindings come from the compiled library.** UniFFI's macros store the API description in the `.a`, and the generator reads it back. There is no separate interface file to maintain.
@@ -37,7 +37,7 @@ N_OSO  …/Build/Products/Debug-iphonesimulator/libtextstats.a(textstats-….rcg
 When you click line 26, this happens:
 
 1. LLDB follows the debug map from the app's `RustXcodeDebug.debug.dylib` to the `.a`.
-2. The line table there says that line 26 of `/…/core/src/lib.rs` starts at `Analyzer::analyze + 212`.
+2. The line table there says that line 26 of `/…/example/core/src/lib.rs` starts at `Analyzer::analyze + 212`.
 3. LLDB adds the address where the app was loaded and sets the breakpoint there.
 
 This has some consequences:

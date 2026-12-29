@@ -1,9 +1,9 @@
 .DS_Store
-core/target/
-# Written by ios/build-rust.sh
-ios/Generated/
-# Written by `xcodegen generate` from ios/project.yml
-ios/*.xcodeproj/
+example/core/target/
+# Written by example/ios/build-rust.sh
+example/ios/Generated/
+# Written by `xcodegen generate` from example/ios/project.yml
+example/ios/*.xcodeproj/
 xcuserdata/
 # Your bundle ID and Apple team
-ios/Local.xcconfig
+example/ios/Local.xcconfig

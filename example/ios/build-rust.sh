@@ -29,7 +29,7 @@ bindgen --modulemap --module-name textstatsFFI --modulemap-filename module.modul
 # Rust's own LLDB formatters, so String and Vec show their contents, then our `po`.
 cat > "$tmp/lldbinit" <<EOF
 command script import "$(rustc --print sysroot)/lib/rustlib/etc/lldb_lookup.py"
-command script import "$SRCROOT/xcode/rust_lldb.py"
+command script import "$SRCROOT/../../xcode/rust_lldb.py"
 EOF
 
 # Only touch files that changed, so Xcode does not recompile or relink for nothing.
